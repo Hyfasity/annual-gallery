@@ -1,0 +1,9 @@
+__pycache__/
+dist/
+private/
+*.log
+*.local.*
+*.html
+!gallery.template.html
+cards.json
+.env*
