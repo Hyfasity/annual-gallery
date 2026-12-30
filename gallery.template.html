@@ -642,7 +642,7 @@ button:focus-visible{outline:1px solid var(--brass);outline-offset:3px}
 .music-tools{display:flex;align-items:center;gap:8px;margin-top:12px}
 .music-tools button{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;padding:10px 4px;border-radius:8px;border:1px solid #d8b47c55;color:var(--ink);font-size:12px;background:#d8b47c0a}
 .music-tools button:hover{background:#d8b47c22}
-.music-tools #exportGallery{background:var(--brass);color:#251b12;font-weight:600}
+
 .music-tools button:disabled{opacity:.48;cursor:wait}
 #musicStatus{margin:8px 1px 1px;color:var(--ink-3);font-size:11px;line-height:1.55}
 #tempoRow{margin-top:10px;color:var(--ink-2);font-size:11px}
@@ -676,9 +676,88 @@ button:focus-visible{outline:1px solid var(--brass);outline-offset:3px}
 .app-btn:focus-visible{outline:1px solid var(--brass);outline-offset:-1px}
 @media (max-width:1360px){.hint,.app-label{display:none}}
 @media (max-width:600px){.dock .app-btn{padding:5px}.dock{padding:4px}.dock-scroll{flex-basis:20px}}
+/* Entrance and print room */
+#foyer{position:fixed;inset:0;isolation:isolate;z-index:120;background:#100e0b;overflow:hidden;color:#fbf3de;cursor:pointer}
+#foyer[hidden],#prints[hidden]{display:none}
+#foyer:before,#foyer:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2}
+#foyer:before{background:linear-gradient(90deg,#100d09 0%,#141008ee 19%,#171008b0 36%,#15120a11 67%,#0a080524),radial-gradient(ellipse at 62% 39%,transparent 25%,#09070366 80%)}
+#foyer:after{background:linear-gradient(to bottom,#08050188,transparent 16%,transparent 80%,#090502aa);box-shadow:inset 0 0 15vw #09050066}
+#wall{position:absolute;inset:0;z-index:1}
+#wall img{position:absolute;left:0;top:0;display:block;object-fit:cover;padding:clamp(2px,.29vw,6px);border:1px solid #ecd8b875;border-radius:3px;background:#332a20;box-shadow:2px 7px 18px #000b;pointer-events:none}
+#wall img.lead{z-index:3;box-shadow:0 0 0 1px #ffe8b8cc,0 10px 38px #0b0301}
+#foyer.leaving{background:transparent;cursor:default}
+#foyer.leaving:before,#foyer.leaving:after{opacity:0;transition:opacity .48s}
+#foyer.leaving .welcome,#foyer.leaving .hall-top,#foyer.leaving .hall-foot{opacity:0;transform:translateY(-12px);transition:all .3s}
+.hall-top,.hall-foot{position:absolute;z-index:4;left:6vw;right:6vw;display:flex;justify-content:space-between;align-items:center;letter-spacing:.2em;color:#ecdab4;font:12px Georgia,serif}
+.hall-top{top:6vh}.hall-foot{bottom:5.8vh;font:11px var(--sans,sans-serif);color:#dbcab4}
+.hall-top span,.hall-foot span{letter-spacing:.2em}
+#hallAudio{padding:9px 16px;border:1px solid #e5cfac66;background:#0d0a06a8;border-radius:28px;color:#f8ead4;font:12px sans-serif;letter-spacing:.06em}
+.welcome{position:absolute;top:50%;left:8.1%;z-index:5;transform:translateY(-47%);text-align:left}
+.welcome small{font:15px Georgia,serif;letter-spacing:.35em;color:#f1cd94}
+.welcome small:before{content:"";width:44px;display:inline-block;border-top:1px solid;vertical-align:middle;margin-right:15px}
+.welcome h2{font:normal clamp(54px,6vw,126px)/1.25 'STSong','Songti SC',SimSun,serif;margin:25px 0 16px;letter-spacing:.1em;text-shadow:0 3px 20px #0008}
+.welcome p{font-size:14px;color:#dbceb9;letter-spacing:.16em;margin:0}
+#enterGallery{display:flex;align-items:center;justify-content:space-between;gap:40px;margin-top:clamp(32px,7vh,82px);padding:15px 24px;background:#f3dbb1;color:#261b10;border-radius:2px;letter-spacing:.2em;font-size:15px;transition:.25s}
+#enterGallery:hover{transform:translateY(-3px);background:#fff0d0}#enterGallery b{font:22px Georgia}
+#shareBtn{color:var(--brass);display:flex;justify-content:center;gap:5px;align-items:center;white-space:nowrap;font-size:12px}
+#shareBtn svg{width:17px;height:17px}
+#prints{position:fixed;inset:0;display:grid;place-items:center;background:#060504cf;backdrop-filter:blur(15px);z-index:140}
+.print-box{width:min(94vw,790px);max-height:94dvh;overflow:auto;border:1px solid #e5c59742;background:#191611;border-radius:16px;padding:26px;box-shadow:0 22px 72px #0008;display:grid;grid-template-columns:1fr 275px;gap:28px}
+.print-view{height:min(70vh,650px);background:#0b0907;overflow:auto;display:flex;justify-content:center;align-items:flex-start;border-radius:6px;scrollbar-width:thin}
+.print-view canvas{display:block;max-width:100%;width:auto;max-height:100%;margin:auto;cursor:zoom-in}
+.print-view canvas.zoom{max-height:none;width:100%;margin:0;cursor:zoom-out}
+.print-panel{display:flex;flex-direction:column;gap:15px}
+.print-panel h2{font:normal 26px var(--serif);display:flex;justify-content:space-between;align-items:center;margin:5px 0 12px}
+#closePrint{font-size:26px;padding:0 4px;color:var(--ink-3)}
+.print-actions,.print-tabs{display:flex;gap:8px}.print-panel button:not(#closePrint){flex:1;padding:12px 7px;border-radius:7px;font-size:13px;border:1px solid #caa57140}
+.print-tabs button[aria-pressed="true"]{background:#dcb67922;color:var(--brass);border-color:#d8b47c88!important}
+.print-panel p{font-size:12px;color:var(--ink-3);line-height:1.75;margin:0}
+.print-actions{margin-top:auto}#savePrint{background:var(--brass);color:#20170c}
+.print-actions button:disabled{opacity:.4}
+#statusPrint{min-height:36px;color:var(--brass)}
+@media(max-width:760px){
+ #shareBtn span,.hall-foot span:last-child{display:none}
+ #shareBtn{padding:6px}
+ .print-box{display:flex;flex-direction:column-reverse;width:min(95vw,440px);gap:12px;padding:16px}
+ .print-view{height:47dvh;min-height:25dvh}
+ .print-panel{gap:8px}.print-panel h2{margin:0;font-size:21px}
+ #statusPrint{min-height:0}.print-panel p{font-size:11px}
+ .welcome{left:8vw;top:67%}.welcome h2{font-size:12vw;margin:14px 0}.welcome p{font-size:12px}.welcome small{font-size:11px}
+ #foyer:before{background:linear-gradient(to bottom,#08050375,transparent 27%,#100c08bf 54%,#0c0906 90%)}
+ .hall-top{top:3vh;font-size:9px}.hall-foot{bottom:3vh;font-size:9px}
+ #hallAudio{font-size:10px;padding:8px}
+}
+@media(max-width:420px){.titles h1{font-size:11px}.demo-pill{display:none!important}#bgmLabel{max-width:46px}.top-actions{gap:3px}.top{padding:12px 8px}}
+@media(max-height:500px){.welcome{top:50%}.welcome h2{font-size:42px;margin:10px 0}#enterGallery{margin-top:16px;padding:7px 12px}.hall-foot{display:none}}
+
 </style>
 </head>
 <body>
+<section id="foyer" aria-label="画廊入口">
+  <div id="wall" aria-hidden="true"></div>
+  <div class="hall-top"><span>ANNUAL  GALLERY</span><button id="hallAudio" aria-pressed="true">♫　配乐已开启</button></div>
+  <div class="welcome">
+    <small id="hallYear"></small>
+    <h2>年度画廊</h2>
+    <p id="hallCount"></p>
+    <button id="enterGallery">进入画廊 <b>⟶</b></button>
+  </div>
+  <div class="hall-foot"><span id="hallFoot"></span><span>COLLECTION　 /　 01</span></div>
+</section>
+<div id="prints" hidden role="dialog" aria-modal="true" aria-labelledby="printTitle">
+  <div class="print-box">
+    <div class="print-view"><canvas id="poster"></canvas></div>
+    <div class="print-panel">
+      <h2 id="printTitle">分享画廊<button id="closePrint" aria-label="关闭预览">×</button></h2>
+      <div class="print-tabs"><button id="single" aria-pressed="true">当前展品</button><button id="all" aria-pressed="false">全馆长图</button></div>
+      <p id="printInfo"></p>
+      <p>点预览可放大。分享前请检查头像、消费金额和位置等私人信息。</p>
+      <div class="print-actions"><button id="copyPrint">复制图片</button><button id="savePrint">保存 PNG</button></div>
+      <p id="statusPrint" role="status"></p>
+    </div>
+  </div>
+</div>
+
 
 <div class="flow" aria-hidden="true">
   <i class="blob b1"></i>
@@ -735,11 +814,12 @@ button:focus-visible{outline:1px solid var(--brass);outline-offset:3px}
         <div class="music-tools">
           <input id="audioFile" hidden type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.aac">
           <button type="button" id="importMusic">＋ 添加音乐</button>
-          <button type="button" id="exportGallery">导出单文件 HTML ↓</button>
+
         </div>
-        <div id="musicStatus" role="status">音乐仅在本机读取。导出包含全部展品和配乐。</div>
+        <div id="musicStatus" role="status">自选音乐仅在本机播放，关闭网页后不保留。</div>
       </div>
     </div>
+    <button id="shareBtn" class="ghost-btn" aria-label="分享图片" title="分享图片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="M4 17l5-5 4 4 3-3 5 5"/></svg><span>分享</span></button>
     <button class="ghost-btn on" id="autoBtn" aria-pressed="true" title="开启或暂停自动翻页"><i></i><span id="autoText">卡拍播放</span></button>
   </div>
 </header>
@@ -800,20 +880,16 @@ button:focus-visible{outline:1px solid var(--brass);outline-offset:3px}
 <div class="tooltip" id="tooltip"></div>
 
 <!-- ASSETS -->
-<script type="application/json" id="galleryConfig">{}</script>
+
 <script src="data.js"></script>
 <script src="audio/sfx.js"></script>
 <script>
 (function(){
   'use strict';
   var DATA = window.GALLERY_DATA || { apps: [] };
-  // Capture the unmounted document, keeping large audio and image payloads out of the live UI.
-  var configNode = document.getElementById('galleryConfig');
-  var prefs = JSON.parse(configNode.textContent);
-  configNode.textContent = '%%GALLERY_'+'PREFS%%';
-  var exportParts = ('<!doctype html>\n' + document.documentElement.outerHTML).split('%%GALLERY_'+'PREFS%%');
-  configNode.textContent = '';
+  var prefs = {};
   var assets = JSON.parse(document.getElementById('galleryAssets').textContent);
+  document.getElementById('galleryAssets').remove();
   var objectUrls = {};
   function mediaUrl(path){
     if(!assets[path]) return path;
@@ -822,6 +898,7 @@ button:focus-visible{outline:1px solid var(--brass);outline-offset:3px}
       var bin = atob(data.slice(comma+1)), bytes = new Uint8Array(bin.length);
       for(var i=0;i<bytes.length;i++) bytes[i]=bin.charCodeAt(i);
       objectUrls[path]=URL.createObjectURL(new Blob([bytes],{type:data.slice(5,data.indexOf(';'))}));
+      assets[path]=true;
     }
     return objectUrls[path];
   }
@@ -1265,7 +1342,7 @@ button:focus-visible{outline:1px solid var(--brass);outline-offset:3px}
   /* ---------------- 自动播放（有 BGM 时由节拍锁相引擎驱动；静音时按当前曲目小节节拍定时） ---------------- */
   function scheduleAuto(){
     clearTimeout(state.timer);
-    if(!state.auto || REDUCE || lb.classList.contains('open') || document.hidden) return;
+    if(covered() || !state.auto || REDUCE || lb.classList.contains('open') || document.hidden) return;
     // 若 BGM 正在播放且带 BPM，直接交由音频节拍锁相循环驱动，彻底消除 setTimeout 漂移
     if(bgm && bgm.isBeatDriving()) return;
     var interval = (bgm && bgm.fallbackIntervalMs) ? bgm.fallbackIntervalMs() : AUTO_MS;
@@ -1319,6 +1396,12 @@ button:focus-visible{outline:1px solid var(--brass);outline-offset:3px}
   });
 
   window.addEventListener('keydown', function(e){
+    if(!foyer.hidden){
+      if(e.key==='Enter' && e.target!==$('#hallAudio')){e.preventDefault();enter();return;}
+      if(e.code==='Space'||e.key==='m'||e.key==='M'){e.preventDefault();if(!e.repeat)$('#hallAudio').click();}
+      return;
+    }
+    if(!prints.hidden){if(e.key==='Escape')$('#closePrint').click();return;}
     var open = lb.classList.contains('open');
     if(e.key === 'Escape'){
       if(bgm && bgm.isMenuOpen()){ bgm.closeMenu(); return; }
@@ -1393,16 +1476,16 @@ button:focus-visible{outline:1px solid var(--brass);outline-offset:3px}
   /* ---------------- 展厅配乐 + BPM 重拍锁相引擎（原生 Audio + rAF 零漂移卡拍，100% 离线） ---------------- */
   var bgm = (function(){
     var TRACKS = [
-      {id:'linen', no:'01', name:'薄雾来信', style:'80 BPM · 室内乐', desc:'钢琴和弦乐缓缓铺开，适合细读展签', src: 'audio/gallery-linen.mp3', bpm:80},
-      {id:'cafe', no:'02', name:'半杯日光', style:'96 BPM · 爵士', desc:'电钢琴与松弛的切分节奏', src: 'audio/gallery-cafe.mp3', bpm:96},
-      {id:'pulse', no:'03', name:'霓虹脉冲', style:'120 BPM · 电子', desc:'弹跳低音与短促鼓点，适合卡拍快览', src: 'audio/gallery-pulse.mp3', bpm:120},
+      {id:'linen', no:'01', name:'薄雾来信', style:'80 BPM · 室内乐', desc:'01:36　钢琴与弦乐，适合细读展签', src: 'audio/gallery-linen.mp3', bpm:80},
+      {id:'cafe', no:'02', name:'半杯日光', style:'96 BPM · 爵士', desc:'01:20　电钢琴与松弛的切分节奏', src: 'audio/gallery-cafe.mp3', bpm:96},
+      {id:'pulse', no:'03', name:'霓虹脉冲', style:'120 BPM · 电子', desc:'01:20　弹跳低音与鼓点，适合快览', src: 'audio/gallery-pulse.mp3', bpm:120},
       {id:'spacecraft', no:'04', name:'Spacecraft', style:'127 BPM · 原创电子', desc:'彩蛋 · 来自作者自己的原创作曲', src: 'audio/spacecraft-official.mp3', bpm:127, leadSec:0.028,dropBars:[56,72]}
     ];
     var customIndex=TRACKS.length;
     function customTrack(file){
-      return {id:'custom', no:'05', name:file.name, style:'我的音乐', desc:'仅在本机播放 · 可嵌入导出文件', src:file.src, bpm:file.bpm || 0};
+      return {id:'custom', no:'05', name:file.name, style:'我的音乐', desc:'仅在本次浏览中播放', src:file.src, bpm:file.bpm || 0};
     }
-    if(prefs.custom) TRACKS.push(customTrack(prefs.custom));
+
     var wrap = $('#bgmWrap'), pill = $('#bgmPill'), toggleBtn = $('#bgmToggle');
     var labelEl = $('#bgmLabel'), menuBtn = $('#bgmMenuBtn'), listEl = $('#bgmList');
     var volInput = $('#bgmVol'), volNum = $('#bgmVolNum'), beatSeg = $('#beatSeg');
@@ -1422,12 +1505,43 @@ button:focus-visible{outline:1px solid var(--brass);outline-offset:3px}
       if(savedBars === 1 || savedBars === 2) barsPerSlide = savedBars;
     } catch(e){}
 
-    if(prefs.track){
-      curIdx=Math.max(0,TRACKS.findIndex(function(t){ return t.id===prefs.track; }));
-      barsPerSlide=prefs.bars===2?2:1;
-      volume=prefs.volume;
+  // Each built-in loop uses one decoded buffer. Wrap on the audio clock, without seeking a media element.
+  var musicCtx;
+  function seamless(t){
+    var gain,source,offset=0,anchor=0,buffer,job=0,level=0;
+    function position(){return source ? (musicCtx.currentTime-anchor+offset)%buffer.duration : offset;}
+    function stop(){if(source){source.stop();source.disconnect();source=null;}}
+    function start(){
+      source=musicCtx.createBufferSource();source.buffer=buffer;source.loop=true;
+      source.loopStart=0;source.loopEnd=buffer.duration;
+      source.connect(gain);anchor=musicCtx.currentTime;source.start(0,offset);
     }
+    return {
+      get duration(){return buffer ? buffer.duration : 0;},
+      get currentTime(){return position();},
+      set currentTime(v){var on=!!source;stop();offset=v;if(on)start();},
+      get paused(){return !source;},get readyState(){return buffer?4:0;},
+      get volume(){return level;},set volume(v){level=v;if(gain)gain.gain.value=v;},
+      play:async function(){
+        var id=++job;
+        musicCtx=musicCtx||new (window.AudioContext||window.webkitAudioContext)();
+        if(!gain){gain=musicCtx.createGain();gain.gain.value=level;gain.connect(musicCtx.destination);}
+        if(musicCtx.state!=='running'){
+          await Promise.race([musicCtx.resume(),new Promise(function(_,reject){setTimeout(reject,650);})]);
+        }
+        if(!buffer){
+          var bytes=await (await fetch(mediaUrl(t.src))).arrayBuffer();
+          buffer=await musicCtx.decodeAudioData(bytes);
+        }
+        if(id!==job)return;
+        if(!source)start();
+      },
+      pause:function(){++job;offset=position();stop();}
+    };
+  }
+
     function makeAudio(t){
+      if(['linen','cafe','pulse'].includes(t.id) && (window.AudioContext||window.webkitAudioContext))return seamless(t);
       var a = new Audio(mediaUrl(t.src));
       a.loop = true;
       a.preload = 'metadata';
@@ -1528,7 +1642,7 @@ button:focus-visible{outline:1px solid var(--brass);outline-offset:3px}
         } else if(slotIdx > lastSlotIdx){
           lastSlotIdx = slotIdx;
           // 在精确 4 拍（或 8 拍）重拍边界切换下一张图
-          var canAdvance = state.auto && !REDUCE && !state.switching && !lb.classList.contains('open') && !document.hidden;
+          var canAdvance = !covered() && state.auto && !REDUCE && !state.switching && !lb.classList.contains('open') && !document.hidden;
           var sinceManual = performance.now() - state.lastManualAt;
           if(canAdvance && sinceManual > 520){
             go(1, { fromBeat: true, isDrop: inDrop });
@@ -1671,12 +1785,7 @@ button:focus-visible{outline:1px solid var(--brass);outline-offset:3px}
     }
     renderTracks();
     var chooser=$('#audioFile'), status=$('#musicStatus'), tempo=$('#myTempo');
-    var addBtn=$('#importMusic'), exportBtn=$('#exportGallery');
-    if(prefs.custom){
-      tempo.value=prefs.custom.bpm || '';
-      addBtn.textContent='更换我的音乐';
-      status.textContent='已内嵌自选音乐。导出时会保留当前配乐和全部展品。';
-    }
+    var addBtn=$('#importMusic');
     addBtn.onclick=function(){ chooser.click(); };
     tempo.onchange=function(){
       if(!tempo.checkValidity()){ tempo.reportValidity(); return; }
@@ -1688,7 +1797,7 @@ button:focus-visible{outline:1px solid var(--brass);outline-offset:3px}
       var file=chooser.files[0];
       if(!file) return;
       chooser.value='';
-      addBtn.disabled=exportBtn.disabled=true;
+      addBtn.disabled=true;
       status.textContent='正在本机检查音频…';
       var tmp=URL.createObjectURL(file), probe=new Audio();
       try{
@@ -1716,12 +1825,12 @@ button:focus-visible{outline:1px solid var(--brass);outline-offset:3px}
         audios[customIndex]=makeAudio(TRACKS[customIndex]);
         tempo.value=''; renderTracks();select(customIndex,true);
         addBtn.textContent='更换我的音乐';
-        status.textContent='已添加。导出单文件后，重新打开也能听到这首歌。';
+        status.textContent='已添加。此音乐仅用于本次浏览。';
       }catch(err){
         status.textContent='无法读取这段音频，请选择可播放的 MP3、WAV 或 M4A。';
       }finally{
         probe.removeAttribute('src');probe.load();URL.revokeObjectURL(tmp);
-        addBtn.disabled=exportBtn.disabled=false;
+        addBtn.disabled=false;
       }
     };
     $('#removeMusic').onclick=function(){
@@ -1741,18 +1850,7 @@ button:focus-visible{outline:1px solid var(--brass);outline-offset:3px}
       renderTracks();syncUI();
       if(active && playing) playCurrent(300);
       else if(active) scheduleAuto();
-      status.textContent='已移除，下一次导出不会包含自选音乐。';
-    };
-    exportBtn.onclick=function(){
-      if(!tempo.checkValidity() && !$('#tempoRow').hidden){ tempo.reportValidity();return; }
-      var options={track:currentTrack().id,bars:barsPerSlide,volume:volume,custom:prefs.custom};
-      var encoded=JSON.stringify(options).replace(/</g,'\\u003c');
-      var blob=new Blob([exportParts[0],encoded,exportParts[1]],{type:'text/html;charset=utf-8'});
-      var link=document.createElement('a');
-      link.href=URL.createObjectURL(blob);link.download='@@YEAR@@年度画廊_含配乐.html';
-      document.body.appendChild(link);link.click();link.remove();
-      setTimeout(function(){ URL.revokeObjectURL(link.href); },60000);
-      status.textContent='已请求下载单文件画廊（'+(blob.size/1048576).toFixed(1)+' MB），含全部个人展品，请谨慎分享。';
+      status.textContent='已移除自选音乐。';
     };
     listEl.addEventListener('click', function(e){
       var b = e.target.closest('.bgm-item');
@@ -1798,6 +1896,7 @@ button:focus-visible{outline:1px solid var(--brass);outline-offset:3px}
 
     syncUI();
     return {
+      ensurePlaying:function(){if(!playing || audios[curIdx].paused)playCurrent(550);},
       toggle: function(){ if(playing) pauseCurrent(90); else playCurrent(650); },
       select: select,
       step: function(d){ select((curIdx + d + TRACKS.length) % TRACKS.length, true); },
@@ -1872,11 +1971,192 @@ button:focus-visible{outline:1px solid var(--brass);outline-offset:3px}
       state.index = Math.max(0, Math.min(idx - 1, n - 1));
     }
   }
+  var foyer=$('#foyer'),wall=$('#wall'),prints=$('#prints'),poster=$('#poster');
+  var collection=DATA.apps.flatMap(function(a){return a.exhibits.map(function(e){return {app:a,ex:e};});});
+  var entering=false,wantsAudio=true;
+  function covered(){return !foyer.hidden || !prints.hidden;}
+  function lockRoom(lock){
+    document.querySelectorAll('header.top,main.stage,nav.dock,#lightbox').forEach(function(el){el.inert=lock;});
+  }
+  function arrange(){
+    if(entering||foyer.hidden)return;
+    var W=innerWidth,H=innerHeight,phone=W<760;
+    var w=Math.min(260,Math.max(88,Math.min(W/(phone?4.15:8.25),H/4.15))),h=w*1.98,gap=w*.105;
+    var cols=Math.ceil(Math.sqrt(collection.length*W/H*1.68));
+    var rows=Math.ceil(collection.length/cols),cx=phone?.50:.69,cy=phone?.285:.46;
+    var pivot=Math.floor(rows/2)*cols+Math.floor(cols/2);
+    pivot=Math.min(collection.length-1,pivot);
+    var idx=collection.findIndex(function(item){return item.ex===exhibits()[state.index];});
+    var sorted=collection.slice().sort(function(u,v){
+      var a=u.app.exhibits.indexOf(u.ex),b=v.app.exhibits.indexOf(v.ex);
+      return a-b || DATA.apps.indexOf(u.app)-DATA.apps.indexOf(v.app);
+    });
+    var focus=sorted.indexOf(collection[idx]);[sorted[focus],sorted[pivot]]=[sorted[pivot],sorted[focus]];
+    if(!wall.children.length){
+      sorted.forEach(function(item){
+        var el=new Image();el.alt='';el.decoding='async';el.src=mediaUrl(item.ex.image);wall.appendChild(el);
+      });
+    }
+    var angle=-.235;
+    sorted.forEach(function(item,i){
+      var el=wall.children[i],col=i%cols-pivot%cols,row=Math.floor(i/cols)-Math.floor(pivot/cols);
+      var x=col*(w+gap),y=(row+((Math.abs(col)%2)*.38))*(h+gap);
+      var px=W*cx+x*Math.cos(angle)-y*Math.sin(angle),py=H*cy+x*Math.sin(angle)+y*Math.cos(angle);
+      if(el.src!==mediaUrl(item.ex.image))el.src=mediaUrl(item.ex.image);
+      el.classList.toggle('lead',i===pivot);
+      el.style.width=w+'px';el.style.height=h+'px';
+      el.style.transform='translate('+(px-w/2)+'px,'+(py-h/2)+'px) rotate(-13.46deg)';
+      el.style.opacity=i===pivot?'1':String(.88-.07*(i%4));
+      el.dataset.visible=(px>-w&&px<W+w&&py>-h&&py<H+h)?'1':'0';
+    });
+  }
+  function playEntry(){
+    if(wantsAudio)bgm.ensurePlaying();
+    else if(bgm.state().playing)bgm.toggle();
+    $('#hallAudio').setAttribute('aria-pressed',String(wantsAudio));
+    $('#hallAudio').textContent=wantsAudio?'♫　'+bgm.state().name:'配乐已关';
+  }
+  function enter(){
+    if(entering || foyer.hidden)return;
+    entering=true;playEntry();foyer.classList.add('leaving');
+    var target=$('.pos-center .img-wrap').getBoundingClientRect(),tx=target.x+target.width/2,ty=target.y+target.height/2;
+    var lead=wall.querySelector('.lead');
+    var duration=REDUCE?0:1150;
+    var veil=foyer.animate([{backgroundColor:'#100e0b'},{backgroundColor:'transparent'}],{duration,fill:'forwards'});
+    Array.from(wall.children).forEach(function(el,i){
+
+      var main=el===lead,r=el.getBoundingClientRect(),sx=r.x+r.width/2,sy=r.y+r.height/2;
+      var end='translate('+(tx-el.offsetWidth/2)+'px,'+(ty-el.offsetHeight/2)+'px) rotate(0deg) scale('+(main?target.width/el.offsetWidth:.34)+','+(main?target.height/el.offsetHeight:.34)+')';
+      var mid='translate('+(tx*.52+sx*.48-el.offsetWidth/2)+'px,'+(ty*.52+sy*.48-el.offsetHeight/2)+'px) rotate(-9deg) scale(.46)';
+      el.animate([{transform:el.style.transform,opacity:el.style.opacity},main?{offset:.91,transform:end,opacity:1}:{offset:.46,transform:mid,opacity:.88},{transform:end,opacity:main?1:0}],
+        {duration:main?duration:duration*.73,delay:main?0:duration*(i%6)*.028,easing:'cubic-bezier(.42,0,.12,1)',fill:'forwards'});
+    });
+    veil.finished.then(function(){
+      foyer.hidden=true;wall.replaceChildren();lockRoom(false);state.lastManualAt=performance.now();
+      scheduleAuto();$('#bgmToggle').focus({preventScroll:true});$('#bgmToggle').blur();
+    });
+  }
+  function initEntry(){
+    lockRoom(true);
+    $('#hallYear').textContent=DATA.year+'    /    年度典藏';
+    $('#hallCount').textContent=DATA.apps.length+' 个展厅　 ·　 '+collection.length+' 件展品';
+    $('#hallFoot').textContent='ARCHIVE   —   '+DATA.year;
+    $('#hallAudio').onclick=function(e){e.stopPropagation();wantsAudio=!wantsAudio;playEntry();};
+    foyer.onclick=enter;
+    window.addEventListener('resize',arrange);
+    arrange();playEntry();
+  }
+  var printJob=0,printBlob,mode='single',shareIndex;
+  function printState(message,ready){
+    $('#statusPrint').textContent=message;
+    $('#copyPrint').disabled=$('#savePrint').disabled=!ready;
+  }
+  function art(ex){
+    return new Promise(function(resolve,reject){
+      var im=new Image();im.onload=function(){resolve(im);};im.onerror=reject;im.src=mediaUrl(ex.image);
+    });
+  }
+  async function makePrint(next){
+    mode=next;var job=++printJob,single=mode==='single',item=collection[shareIndex],ex=item.ex;
+    $('#single').setAttribute('aria-pressed',String(single));$('#all').setAttribute('aria-pressed',String(!single));
+    poster.classList.remove('zoom');poster.parentElement.scrollTop=0;
+    printState('正在排版…',false);
+    var n=collection.length,cols=Math.min(n,Math.max(3,Math.ceil(Math.sqrt(n*1.04))));
+    var W=single?1440:Math.min(2160,Math.max(1080,cols*200));
+    var pad=Math.round(W*.045),gap=Math.round(W*.009);
+    var cw=Math.floor((W-pad*2-gap*(cols-1))/cols);
+    var ch=Math.min(Math.round(cw*2.22),Math.floor((Math.min(15000,15500000/W)-W*.29)/Math.ceil(n/cols)-gap));
+    var H=single?1920:Math.round(W*.28+(ch+gap)*Math.ceil(n/cols));
+    poster.width=W;poster.height=H;
+    var c=poster.getContext('2d'),small=W/42,g=c.createRadialGradient(0,0,0,W*.12,0,W*1.17);
+    g.addColorStop(0,'#593d24');g.addColorStop(.44,'#241c17');g.addColorStop(1,'#100f10');
+    c.fillStyle=g;c.fillRect(0,0,W,H);
+    function textAt(msg,x,y,size,color,width,serif){
+      c.font=(serif?'normal ':'500 ')+Math.round(size)+'px '+(serif?SERIF:FONT);
+      c.fillStyle=color;c.fillText(msg,x,y,width);
+    }
+    function rule(y){c.fillStyle='#caa57277';c.fillRect(pad,y,W-2*pad,2);}
+    function drawFit(im,x,y,w,h){
+      var f=Math.min(w/im.naturalWidth,h/im.naturalHeight),iw=im.naturalWidth*f,ih=im.naturalHeight*f;
+      c.fillStyle='#26221f';c.fillRect(x,y,w,h);
+      c.drawImage(im,x+(w-iw)/2,y+(h-ih)/2,iw,ih);
+    }
+    function lines(str,x,y,w,sz,max,color){
+      var row='',arr=[];c.font='500 '+sz+'px '+FONT;
+      for(var v of Array.from(str||'')){if(c.measureText(row+v).width>w){arr.push(row);row='';}row+=v;}
+      if(row)arr.push(row);
+      arr.slice(0,max).forEach(function(line,i){
+        textAt(i===max-1&&arr.length>max?line.slice(0,-1)+'…':line,x,y+i*sz*1.52,sz,color,w);
+      });
+      return y+Math.min(arr.length,max)*sz*1.52;
+    }
+    try{
+      var ink='#fff3dc',brass='#ebc18b';
+      textAt(DATA.year+'   /   年度画廊',pad,W*.085,W*.044,ink,W*.58,true);
+      c.textAlign='right';textAt(single?item.app.name:DATA.apps.length+' 个展厅　·　'+n+' 件展品',W-pad,W*.084,small,brass,W*.39);c.textAlign='left';rule(W*.111);
+      if(single){
+        var im=await art(ex);if(job!==printJob)return;
+        c.fillStyle='#f2e4cc';c.fillRect(pad,233,684,1495);drawFit(im,pad+14,247,656,1467);
+        var x=817,w=W-pad-x;
+        textAt('Nº  '+String(shareIndex+1).padStart(3,'0')+'     /     '+(ex.dimension||item.app.name),x,560,29,brass,w);
+        var y=lines(ex.title,x,665,w,44,3,ink);
+        var valueSize=64;
+        while(valueSize>46){
+          c.font='500 '+valueSize+'px '+FONT;
+          if(c.measureText(ex.value).width<=w)break;
+          valueSize-=2;
+        }
+        y=lines(ex.value,x,y+59,w,valueSize,4,brass);
+        c.fillStyle='#caa572';c.fillRect(x,y+20,72,3);
+        lines(ex.detail,x,y+112,w,32,Math.max(1,Math.floor((1640-y)/49)),'#e2d9cc');
+      }else{
+        var by=W*.15;
+        for(var i=0;i<n;i+=6){
+          var batch=await Promise.all(collection.slice(i,i+6).map(function(o){return art(o.ex);}));
+          if(job!==printJob)return;
+          batch.forEach(function(img,j){
+            var k=i+j,r=Math.floor(k/cols),m=Math.min(cols,n-r*cols);
+            drawFit(img,(W-m*(cw+gap)+gap)/2+(k%cols)*(cw+gap),by+r*(ch+gap),cw,ch);
+          });
+        }
+      }
+      rule(H-W*.091);textAt('ANNUAL   GALLERY     /     '+DATA.year,pad,H-W*.041,small*.78,brass,W*.6,true);
+      c.textAlign='right';textAt(single?'年度展签':'全馆典藏',W-pad,H-W*.041,small*.83,ink,W*.3);c.textAlign='left';
+      $('#printInfo').textContent=(single?'朋友圈竖版 · 当前截图与展签':'全馆 '+n+' 张截图 · 按展厅排列')+'　'+W+' × '+H;
+      poster.toBlob(function(blob){
+        if(job!==printJob)return;
+        printBlob=blob;printState(blob?'':'生成失败，请改用当前展品。',!!blob);
+      },'image/png');
+    }catch(e){if(job===printJob)printState('图片读取失败，请检查展品资源。',false);}
+  }
+  $('#shareBtn').onclick=function(){
+    pauseAuto();bgm.closeMenu();prints.hidden=false;lockRoom(true);
+    shareIndex=collection.findIndex(function(o){return o.ex===exhibits()[state.index];});
+    $('#closePrint').focus();makePrint('single');
+  };
+  $('#single').onclick=function(){makePrint('single');};$('#all').onclick=function(){makePrint('all');};
+  $('#closePrint').onclick=function(){
+    ++printJob;printBlob=null;poster.width=1;poster.height=1;prints.hidden=true;lockRoom(false);
+    $('#shareBtn').focus();state.lastManualAt=performance.now();scheduleAuto();
+  };
+  prints.onclick=function(e){if(e.target===prints)$('#closePrint').click();};
+  poster.onclick=function(){poster.classList.toggle('zoom');};
+  $('#copyPrint').onclick=async function(){
+    try{
+      await navigator.clipboard.write([new ClipboardItem({'image/png':printBlob})]);
+      printState('已复制图片，可直接粘贴。',true);
+    }catch(e){printState('浏览器未允许写入剪贴板，请使用「保存 PNG」。',true);}
+  };
+  $('#savePrint').onclick=function(){
+    var a=document.createElement('a');a.download=DATA.year+'年度画廊_'+(mode==='single'?'展签'+(shareIndex+1):'全馆')+'.png';
+    a.href=URL.createObjectURL(printBlob);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},60000);
+  };
+
   buildDock();
   buildDust();
   jumpFromHash();
   renderAll();
-  scheduleAuto();
+  initEntry();
 
   // 调试 / 验证用（无副作用）
   window.__gallery = {
