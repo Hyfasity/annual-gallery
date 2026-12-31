@@ -1,9 +1,9 @@
 ---
-name: annual-gallery
-description: 引导用户录制各 App 的年度报告，从录屏或截图提取高光，制作和更新带音乐、入场动画、分享海报的离线年度画廊。适合年报汇总、年度总结、录屏转画廊、年终数字展览。
+name: hyfasity-annual-gallery
+description: Hyfasity-annual-gallery 年度画廊。引导用户录制各 App 的年度报告，从录屏或截图提取高光，制作和更新带音乐、入场动画、分享海报的离线年度画廊。适合年报汇总、年度总结、录屏转画廊、年终数字展览。
 ---
 
-# 年度画廊
+# Hyfasity-annual-gallery · 年度画廊
 
 ## 第一次对话先帮用户准备素材
 

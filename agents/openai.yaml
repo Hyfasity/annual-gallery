@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hyfasity-annual-gallery"
+  short_description: "将各 App 年报录屏或截图做成可配乐、可分享的离线画廊"
+  default_prompt: "使用 $hyfasity-annual-gallery 制作年度报告画廊，先与我确认署名和素材。"

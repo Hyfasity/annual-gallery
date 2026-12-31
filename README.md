@@ -4,9 +4,17 @@
 
 ![虚构示例的入场展墙](foyer.jpg)
 
+## Hyfasity-annual-gallery
+
+下载并解压[完整源码](https://github.com/Hyfasity/annual-gallery/archive/refs/heads/main.zip)，将含有 `SKILL.md` 的文件夹命名为 `hyfasity-annual-gallery`，放到所用 AI 的技能目录。Codex 用户可放到 `~/.codex/skills/hyfasity-annual-gallery/`，重新启动后在技能列表中选择 **Hyfasity-annual-gallery**。旧版用户请替换原来的技能目录，避免重复加载。
+
+上传年报录屏或提供本地路径，输入以下指令即可开始。
+
+> 使用 Hyfasity-annual-gallery Skill 制作年度报告画廊
+
 ## 从一段录屏开始
 
-打开勿扰模式，每个 App 的年度报告从封面录到结尾。等动画停稳，每页多停两三秒。把录屏或已有截图交给装有本项目 Skill 的 AI，说「帮我做一个年度画廊」。它会先提取清晰页面，确认不确定的数字，再做一版样张。不要录进地址、支付信息或弹窗。
+打开勿扰模式，每个 App 的年度报告从封面录到结尾。等动画停稳，每页多停两三秒。把录屏或已有截图交给装有本项目 Skill 的 AI，说「帮我做一个年度画廊」。它会先确认画廊署名，提取清晰页面，确认不确定的数字，再做一版样张。不要录进地址、支付信息或弹窗。
 
 ## 先逛一圈
 
